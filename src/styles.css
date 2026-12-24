@@ -101,3 +101,22 @@
   .footer{grid-template-columns:1fr}
   .footer>p,.footer>div,.footer>small{grid-column:1;grid-row:auto;text-align:left}
 }
+
+
+/* Final presentation pass: avoid image repetition and protect narrow hero metadata */
+.hero-footnote{max-width:100%;justify-content:flex-start;column-gap:20px;row-gap:7px;flex-wrap:wrap;line-height:1.6}
+.hero-footnote span{min-width:0;overflow-wrap:anywhere}
+.collection-placeholder{display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#e9e1d6,#d9cdbf)}
+.collection-placeholder p{font-family:'Playfair Display',serif;font-size:clamp(19px,2.4vw,27px);line-height:1.45;text-align:center;color:#5d5147;margin:0}
+.collection-placeholder>span{color:#5d5147;text-shadow:none}
+.experience-placeholder{display:grid;place-items:center;padding:30px;background:linear-gradient(145deg,#e9e1d6,#d9cdbf);text-align:center}
+.experience-placeholder>div{max-width:300px}
+.experience-placeholder .placeholder-kicker{position:static;color:#75624f;font-size:9px;letter-spacing:.18em}
+.experience-placeholder p{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);line-height:1.4;color:#5d5147;margin:18px 0 0}
+@media(max-width:640px){
+  .hero-footnote{width:100%;gap:8px 16px}
+}
+@media(max-width:500px){
+  .hero-footnote{display:grid;grid-template-columns:minmax(0,1fr);justify-content:start;max-width:100%;font-size:9px;letter-spacing:.06em}
+  .hero-footnote span{display:block;white-space:normal;line-height:1.55}
+}
