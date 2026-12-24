@@ -19,7 +19,7 @@ function App() {
         <a className="wordmark" href="#start" aria-label="Petra M. Brautatelier – Startseite">
           <span>Petra M.</span><small>B R A U T A T E L I E R</small>
         </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen} aria-controls="primary-navigation">
+        <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu() }} aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
         <nav id="primary-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Hauptnavigation">
@@ -45,7 +45,7 @@ function App() {
           <div className="hero-footnote"><span>01 / 04</span><span>Persönliche Beratung · nach Terminvereinbarung</span></div>
         </div>
         <div className="hero-art hero-photo">
-          <img src="https://static.wixstatic.com/media/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg/v1/fit/w_1080%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg" alt="Brautmode aus der Bildwelt des Petra M. Brautatelier" />
+          <img src="https://static.wixstatic.com/media/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg/v1/fit/w_1080%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg" alt="Brautmode aus der Bildwelt des Petra M. Brautatelier" fetchPriority="high" decoding="async" />
           <div className="art-caption">THE ART OF<br />FEELING YOURSELF</div>
           <span className="art-index">PETRA M. BRAUTATELIER</span>
         </div>
@@ -65,7 +65,7 @@ function App() {
         <div className="collection-grid">
           {collections.map((item) => (
             <article className="collection-card" key={item.number}>
-              <div className={`collection-art ${item.shape}`}><img src={item.image} alt={item.title} loading="lazy" /><span>{item.number}</span></div>
+              <div className={`collection-art ${item.shape}`}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span>{item.number}</span></div>
               <div className="card-meta"><div><h3>{item.title}</h3><p>{item.note}</p></div><ArrowUpRight /></div>
             </article>
           ))}
@@ -80,7 +80,7 @@ function App() {
       </section>
 
       <section className="experience section-wrap" id="anprobe">
-        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" /><span>IN DEINEM TEMPO.</span></div>
+        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
         <div className="experience-copy">
           <p className="eyebrow">DIE ANPROBE</p>
           <h2 Zeit nur für<br /><em>dich.</em></h2>
