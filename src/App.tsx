@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, Menu, X, Instagram, MapPin, Phone, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowRight, Menu, X, MapPin, Phone } from 'lucide-react'
 
 const collections = [
   { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow' },
