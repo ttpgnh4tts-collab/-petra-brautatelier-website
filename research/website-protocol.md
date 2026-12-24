@@ -28,8 +28,8 @@ Quiet editorial luxury: warm ivory, linen, stone, espresso typography and restra
 
 ## Evidence and content boundaries
 - Do not invent prices, sizes, appointment duration, alteration services, companion policies, stock availability, or social profiles.
-- Do not use third-party campaign/product photography until usage rights are confirmed.
-- Current visual cards are CSS-generated abstract placeholders, not actual dresses or product images.
+- For this owner-specific redesign presentation, use images already displayed on the atelier's public collection pages via their existing image URLs. Do not copy or redistribute the image files separately. Confirm permissions before a public launch or broader commercial reuse.
+- The collection cards and hero use real imagery already displayed on the existing atelier website; no separate image files are copied into this repository.
 - No testimonials or customer photographs are included because verified permissions and source assets are not available.
 - Opening hours are expressed as appointment information only; confirm before final publication.
 - This concept must remain clearly marked as an independent demo until the business owner authorizes any official use.
