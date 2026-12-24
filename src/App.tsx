@@ -42,7 +42,7 @@ function App() {
 
       if (reducedMotion || Math.abs(distance) < 2) {
         root.style.scrollBehavior = 'auto'
-        window.scrollTo(0, destination)
+        window.scrollTo({ top: destination, behavior: 'instant' as ScrollBehavior })
         root.style.scrollBehavior = ''
         focusTarget(target)
         return
@@ -51,28 +51,23 @@ function App() {
       // Native CSS smooth scrolling would fight the frame-by-frame animation,
       // so it is paused while this controlled glide runs.
       root.style.scrollBehavior = 'auto'
-      const duration = Math.min(1150, Math.max(600, Math.abs(distance) * 0.45))
+      const duration = Math.min(1400, Math.max(950, Math.abs(distance) * 0.55))
       const startedAt = window.performance.now()
       const easeInOutCubic = (value: number) =>
         value < 0.5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2
 
-      const cancelOnUserInput = () => stopAnimation()
-      window.addEventListener('wheel', cancelOnUserInput, { passive: true, once: true })
-      window.addEventListener('touchmove', cancelOnUserInput, { passive: true, once: true })
-      cancelAnimation = () => {
-        window.removeEventListener('wheel', cancelOnUserInput)
-        window.removeEventListener('touchmove', cancelOnUserInput)
-      }
+      // Do not cancel on wheel/touchmove: some Edge/Windows setups emit
+      // synthetic wheel events right after a click, which killed the glide.
 
       const step = (now: number) => {
         const progress = Math.min(1, (now - startedAt) / duration)
-        window.scrollTo(0, start + distance * easeInOutCubic(progress))
+        window.scrollTo({ top: start + distance * easeInOutCubic(progress), behavior: 'instant' as ScrollBehavior })
         if (progress < 1) {
           animationFrame = window.requestAnimationFrame(step)
           return
         }
         stopAnimation()
-        window.scrollTo(0, targetTop(target))
+        window.scrollTo({ top: targetTop(target), behavior: 'instant' as ScrollBehavior })
         focusTarget(target)
       }
       animationFrame = window.requestAnimationFrame(step)
@@ -93,7 +88,7 @@ function App() {
       window.requestAnimationFrame(() => smoothScrollTo(target))
     }
 
-    document.addEventListener('click', onAnchorClick)
+    document.addEventListener('click', onAnchorClick, true)
 
     // A direct load with a hash must land on the section immediately,
     // not glide there from the top of the page.
@@ -102,19 +97,19 @@ function App() {
       if (target) {
         const frame = window.requestAnimationFrame(() => {
           root.style.scrollBehavior = 'auto'
-          window.scrollTo(0, targetTop(target))
+          window.scrollTo({ top: targetTop(target), behavior: 'instant' as ScrollBehavior })
           root.style.scrollBehavior = ''
         })
         return () => {
           window.cancelAnimationFrame(frame)
-          document.removeEventListener('click', onAnchorClick)
+          document.removeEventListener('click', onAnchorClick, true)
           stopAnimation()
         }
       }
     }
 
     return () => {
-      document.removeEventListener('click', onAnchorClick)
+      document.removeEventListener('click', onAnchorClick, true)
       stopAnimation()
     }
   }, [])
