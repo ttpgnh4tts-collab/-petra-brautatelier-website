@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { ArrowDown, ArrowRight, Menu, X, MapPin, Phone } from 'lucide-react'
 
 const collections = [
-  { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow' },
-  { number: '02', title: 'Modern kombiniert', note: 'Mix & Match mit Persönlichkeit.', shape: 'modern' },
-  { number: '03', title: 'Besondere Details', note: 'Zurückhaltend. Und ganz besonders.', shape: 'detail' },
+  { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
+  { number: '02', title: 'Modern kombiniert', note: 'Mix & Match mit Persönlichkeit.', shape: 'modern', image: 'https://static.wixstatic.com/media/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg' },
+  { number: '03', title: 'Besondere Details', note: 'Zurückhaltend. Und ganz besonders.', shape: 'detail', image: 'https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg' },
 ]
 
 function App() {
@@ -41,12 +41,10 @@ function App() {
           </div>
           <div className="hero-footnote"><span>01 / 04</span><span>Persönliche Beratung · nach Terminvereinbarung</span></div>
         </div>
-        <div className="hero-art" role="img" aria-label="Abstrakte, ruhige Stoffformen als Platzhalter für ein später freigegebenes Atelier- oder Kollektionfoto">
-          <div className="art-sun" />
-          <div className="fabric fabric-back" />
-          <div className="fabric fabric-front" />
+        <div className="hero-art hero-photo">
+          <img src="https://static.wixstatic.com/media/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg/v1/fit/w_1080%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg" alt="Brautmode aus der Bildwelt des Petra M. Brautatelier" />
           <div className="art-caption">THE ART OF<br />FEELING YOURSELF</div>
-          <span className="art-index">RAVENSBURG — 2026</span>
+          <span className="art-index">PETRA M. BRAUTATELIER</span>
         </div>
       </section>
 
@@ -64,12 +62,12 @@ function App() {
         <div className="collection-grid">
           {collections.map((item) => (
             <article className="collection-card" key={item.number}>
-              <div className={`collection-art ${item.shape}`}><span>{item.number}</span><div className="silhouette" /></div>
+              <div className={`collection-art ${item.shape}`}><img src={item.image} alt={item.title} loading="lazy" /><span>{item.number}</span></div>
               <div className="card-meta"><div><h3>{item.title}</h3><p>{item.note}</p></div><ArrowUpRight /></div>
             </article>
           ))}
         </div>
-        <p className="source-note">Die Bildflächen sind bewusst gestaltete Platzhalter und keine Produkt- oder Kollektionabbildungen.</p>
+        <p className="source-note">Bildmaterial aus den öffentlich zugänglichen Kollektionsseiten des bestehenden Petra M. Brautatelier-Webauftritts.</p>
       </section>
 
       <section className="labels-band">
@@ -79,7 +77,7 @@ function App() {
       </section>
 
       <section className="experience section-wrap" id="anprobe">
-        <div className="experience-art"><div className="line-circle">YOUR<br />MOMENT</div><span>IN DEINEM TEMPO.</span></div>
+        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" /><span>IN DEINEM TEMPO.</span></div>
         <div className="experience-copy">
           <p className="eyebrow">DIE ANPROBE</p>
           <h2 Zeit nur für<br /><em>dich.</em></h2>
