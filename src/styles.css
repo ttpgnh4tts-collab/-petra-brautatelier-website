@@ -120,3 +120,8 @@
   .hero-footnote{display:grid;grid-template-columns:minmax(0,1fr);justify-content:start;max-width:100%;font-size:9px;letter-spacing:.06em}
   .hero-footnote span{display:block;white-space:normal;line-height:1.55}
 }
+
+/* Smooth in-page navigation: JS glides anchor clicks; CSS is the no-JS fallback. */
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+section[tabindex="-1"]:focus,main[tabindex="-1"]:focus{outline:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

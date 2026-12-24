@@ -12,11 +12,111 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {
-    if (window.location.hash !== '#anprobe') return
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById('anprobe')?.scrollIntoView({ block: 'start' })
-    })
-    return () => window.cancelAnimationFrame(frame)
+    const root = document.documentElement
+    let animationFrame = 0
+    let cancelAnimation: (() => void) | null = null
+
+    const scrollOffset = 18
+    const targetTop = (target: HTMLElement) =>
+      Math.max(0, target.getBoundingClientRect().top + window.scrollY - scrollOffset)
+
+    const focusTarget = (target: HTMLElement) => {
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+      target.focus({ preventScroll: true })
+    }
+
+    const stopAnimation = () => {
+      if (animationFrame) window.cancelAnimationFrame(animationFrame)
+      animationFrame = 0
+      cancelAnimation?.()
+      cancelAnimation = null
+      root.style.scrollBehavior = ''
+    }
+
+    const smoothScrollTo = (target: HTMLElement) => {
+      stopAnimation()
+      const destination = targetTop(target)
+      const start = window.scrollY
+      const distance = destination - start
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+      if (reducedMotion || Math.abs(distance) < 2) {
+        root.style.scrollBehavior = 'auto'
+        window.scrollTo(0, destination)
+        root.style.scrollBehavior = ''
+        focusTarget(target)
+        return
+      }
+
+      // Native CSS smooth scrolling would fight the frame-by-frame animation,
+      // so it is paused while this controlled glide runs.
+      root.style.scrollBehavior = 'auto'
+      const duration = Math.min(1150, Math.max(600, Math.abs(distance) * 0.45))
+      const startedAt = window.performance.now()
+      const easeInOutCubic = (value: number) =>
+        value < 0.5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2
+
+      const cancelOnUserInput = () => stopAnimation()
+      window.addEventListener('wheel', cancelOnUserInput, { passive: true, once: true })
+      window.addEventListener('touchmove', cancelOnUserInput, { passive: true, once: true })
+      cancelAnimation = () => {
+        window.removeEventListener('wheel', cancelOnUserInput)
+        window.removeEventListener('touchmove', cancelOnUserInput)
+      }
+
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - startedAt) / duration)
+        window.scrollTo(0, start + distance * easeInOutCubic(progress))
+        if (progress < 1) {
+          animationFrame = window.requestAnimationFrame(step)
+          return
+        }
+        stopAnimation()
+        window.scrollTo(0, targetTop(target))
+        focusTarget(target)
+      }
+      animationFrame = window.requestAnimationFrame(step)
+    }
+
+    const onAnchorClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]')
+      if (!link) return
+      const hash = link.getAttribute('href')
+      if (!hash || hash.length < 2) return
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (!target) return
+      event.preventDefault()
+      setMenuOpen(false)
+      window.history.pushState(null, '', hash)
+      // Let the mobile menu close before measuring the destination.
+      window.requestAnimationFrame(() => smoothScrollTo(target))
+    }
+
+    document.addEventListener('click', onAnchorClick)
+
+    // A direct load with a hash must land on the section immediately,
+    // not glide there from the top of the page.
+    if (window.location.hash.length > 1) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)))
+      if (target) {
+        const frame = window.requestAnimationFrame(() => {
+          root.style.scrollBehavior = 'auto'
+          window.scrollTo(0, targetTop(target))
+          root.style.scrollBehavior = ''
+        })
+        return () => {
+          window.cancelAnimationFrame(frame)
+          document.removeEventListener('click', onAnchorClick)
+          stopAnimation()
+        }
+      }
+    }
+
+    return () => {
+      document.removeEventListener('click', onAnchorClick)
+      stopAnimation()
+    }
   }, [])
 
   return (
