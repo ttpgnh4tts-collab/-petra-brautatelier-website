@@ -4,7 +4,7 @@ import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays, Mail, Phone } fro
 const collections = [
   { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
   { number: '02', title: 'Modern kombiniert', note: 'Mix & Match mit Persönlichkeit.', shape: 'modern', image: 'https://static.wixstatic.com/media/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg' },
-  { number: '03', title: 'Besondere Details', note: 'Zurückhaltend. Und ganz besonders.', shape: 'detail', image: 'https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg' },
+  { number: '03', title: 'Besondere Details', note: 'Zurückhaltend. Und ganz besonders.', shape: 'detail', image: null },
 ]
 
 function App() {
@@ -62,7 +62,7 @@ function App() {
       <section className="intro section-wrap">
         <p className="eyebrow">WENIGER, ABER GENAU RICHTIG</p>
         <p className="intro-statement">Ein besonderer Tag verdient einen Look, der sich <em>nicht verkleidet anfühlt.</em></p>
-        <p className="intro-note">Entdecke ausgewählte Designs, feine Materialien und die Freiheit, deinen eigenen Stil zusammenzustellen.</p>
+        <p className="intro-note">Entdecke die Möglichkeiten, Röcke, Tops und Pullover zu deinem eigenen Stil zusammenzustellen.</p>
       </section>
 
       <section className="collections section-wrap" id="kollektion">
@@ -73,7 +73,7 @@ function App() {
         <div className="collection-grid">
           {collections.map((item) => (
             <article className="collection-card" key={item.number}>
-              <div className={`collection-art ${item.shape}`}><img src={item.image} alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>{item.number}</span></div>
+              <div className={`collection-art ${item.shape} ${item.image ? '' : 'collection-placeholder'}`}>{item.image ? <img src={item.image} alt="" aria-hidden="true" loading="lazy" decoding="async" /> : <p>Weitere Detailaufnahmen<br />nach Abstimmung mit Petra</p>}<span>{item.number}</span></div>
               <div className="card-meta"><div><h3>{item.title}</h3><p>{item.note}</p></div></div>
             </article>
           ))}
@@ -85,13 +85,13 @@ function App() {
         <h2 className="visually-hidden" id="labels-heading">Bisherige Kollektionen</h2>
         <p className="eyebrow">EINBLICKE IN DIE BISHERIGEN KOLLEKTIONEN</p>
         <div><span>Rembo Styling</span><span>Marylise</span></div>
-        <p>Diese Labels werden in den bisherigen Bildergalerien des Ateliers gezeigt. Das aktuelle Sortiment bitte direkt bei Petra erfragen.</p>
+        <p>Diese Labels werden in den bisherigen Bildergalerien des Ateliers gezeigt. Bitte frage mich direkt nach dem aktuellen Sortiment.</p>
       </section>
 
       <section className="experience section-wrap" id="anprobe">
         <div className="experience-copy">
           <p className="eyebrow">DIE ANPROBE</p>
-          <h2>Zeit nur für<br /><em>dich.</em></h2>
+          <h2>Deine<br /><em>Anprobe.</em></h2>
           <p>Die Anprobe findet nach vorheriger Terminvereinbarung statt. Schreibe Petra am besten direkt, wann du heiratest und welche Tage oder Uhrzeiten für dich passen.</p>
           <div className="appointment-actions">
             <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe&body=Hallo%20Petra%2C%0A%0AMein%20Hochzeitstermin%3A%20%0AMeine%20Wunschtermine%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe"><Mail size={15} /> Per E-Mail anfragen</a>
@@ -99,7 +99,7 @@ function App() {
           </div>
           <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Anproben finden nur Dienstag bis Samstag nach vorheriger Terminvereinbarung statt. Montags ist das Atelier geschlossen.</small>
         </div>
-        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
+        <div className="experience-art experience-placeholder"><div><span className="placeholder-kicker">EINBLICKE INS ATELIER</span><p>Foto von Petra und dem Atelier<br />nach persönlicher Abstimmung</p></div></div>
       </section>
 
       <section className="owner section-wrap" id="atelier">
