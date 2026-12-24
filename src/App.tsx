@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays, Mail, Phone } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, Menu, X, MapPin, CalendarDays, Mail, Phone } from 'lucide-react'
 
 const collections = [
   { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
@@ -9,6 +9,7 @@ const collections = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const closeMenu = () => setMenuOpen(false)
 
   useEffect(() => {
@@ -33,9 +34,9 @@ function App() {
       root.style.scrollBehavior = ''
     }
 
-    const smoothScrollTo = (target: HTMLElement) => {
+    const smoothScrollTo = (target: HTMLElement, destinationOverride?: number) => {
       stopAnimation()
-      const destination = targetTop(target)
+      const destination = destinationOverride ?? targetTop(target)
       const start = window.scrollY
       const distance = destination - start
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -67,7 +68,7 @@ function App() {
           return
         }
         stopAnimation()
-        window.scrollTo({ top: targetTop(target), behavior: 'instant' as ScrollBehavior })
+        window.scrollTo({ top: destination, behavior: 'instant' as ScrollBehavior })
         focusTarget(target)
       }
       animationFrame = window.requestAnimationFrame(step)
@@ -90,6 +91,13 @@ function App() {
 
     document.addEventListener('click', onAnchorClick, true)
 
+    const onBackToTop = () => {
+      const target = document.getElementById('start')
+      window.history.pushState(null, '', window.location.pathname + window.location.search)
+      if (target) smoothScrollTo(target, 0)
+    }
+    document.addEventListener('back-to-top', onBackToTop)
+
     // A direct load with a hash must land on the section immediately,
     // not glide there from the top of the page.
     if (window.location.hash.length > 1) {
@@ -103,6 +111,7 @@ function App() {
         return () => {
           window.cancelAnimationFrame(frame)
           document.removeEventListener('click', onAnchorClick, true)
+          document.removeEventListener('back-to-top', onBackToTop)
           stopAnimation()
         }
       }
@@ -110,8 +119,16 @@ function App() {
 
     return () => {
       document.removeEventListener('click', onAnchorClick, true)
+      document.removeEventListener('back-to-top', onBackToTop)
       stopAnimation()
     }
+  }, [])
+
+  useEffect(() => {
+    const onScroll = () => setShowBackToTop(window.scrollY > 600)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
@@ -231,6 +248,16 @@ function App() {
         <div><a href="mailto:petra@brautatelier-petra-m.de">Kontakt</a><a href="https://www.brautatelier-petra-m.de/" target="_blank" rel="noreferrer">Bisherige Website</a></div>
         <small>© Konzeptentwurf · Demo von Ebram · Nicht offiziell</small>
       </footer>
+      <button
+        className={showBackToTop ? 'back-to-top back-to-top-visible' : 'back-to-top'}
+        type="button"
+        aria-label="Nach oben"
+        aria-hidden={!showBackToTop}
+        tabIndex={showBackToTop ? 0 : -1}
+        onClick={() => document.dispatchEvent(new Event('back-to-top'))}
+      >
+        <ArrowUp size={20} aria-hidden="true" />
+      </button>
       </main>
     </>
   )
