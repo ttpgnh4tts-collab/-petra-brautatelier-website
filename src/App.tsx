@@ -81,7 +81,8 @@ function App() {
         <p className="source-note">Bildmaterial aus den öffentlich zugänglichen Kollektionsseiten des bestehenden Petra M. Brautatelier-Webauftritts.</p>
       </section>
 
-      <section className="labels-band">
+      <section className="labels-band" aria-labelledby="labels-heading">
+        <h2 className="visually-hidden" id="labels-heading">Bisherige Kollektionen</h2>
         <p className="eyebrow">EINBLICKE IN DIE BISHERIGEN KOLLEKTIONEN</p>
         <div><span>Rembo Styling</span><span>Marylise</span></div>
         <p>Diese Labels werden in den bisherigen Bildergalerien des Ateliers gezeigt. Das aktuelle Sortiment bitte direkt bei Petra erfragen.</p>
