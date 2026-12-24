@@ -106,6 +106,7 @@ function App() {
         <div className="faq-list">
           <details><summary>Welche Brautmoden-Labels gibt es?</summary><p>Auf der bisherigen Website werden Rembo Styling und Marylise vorgestellt.</p></details>
           <details><summary>Wie kann ich einen Anprobetermin anfragen?</summary><p>Schreibe eine E-Mail an petra@brautatelier-petra-m.de oder rufe unter +49 751 31844 an.</p></details>
+          <details><summary>Wann sind Anprobetermine möglich?</summary><p>Termine werden von Dienstag bis Samstag nach vorheriger Vereinbarung angeboten. Montags ist das Atelier geschlossen.</p></details>
           <details><summary>Wo befindet sich das Atelier?</summary><p>Du findest das Petra M. Brautatelier in der Seestraße 2, 88214 Ravensburg. Die Beratung erfolgt nach vorheriger Terminvereinbarung.</p></details>
         </div>
       </section>
@@ -116,7 +117,7 @@ function App() {
           <a href="mailto:petra@brautatelier-petra-m.de">petra@brautatelier-petra-m.de <ArrowRight size={16} /></a>
           <a href="tel:+4975131844">+49 751 31844 <ArrowRight size={16} /></a>
           <p><MapPin size={16} /> Seestraße 2, 88214 Ravensburg</p>
-          <p><CalendarDays size={16} /> Termine nach Vereinbarung</p>
+          <p><CalendarDays size={16} /> Dienstag–Samstag nach Vereinbarung · Montag geschlossen</p>
         </div>
       </section>
 
