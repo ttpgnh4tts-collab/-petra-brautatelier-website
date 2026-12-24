@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays, Mail, Phone } from 'lucide-react'
 
 const collections = [
-  { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
-  { number: '02', title: 'Modern kombiniert', note: 'Mix & Match mit Persönlichkeit.', shape: 'modern', image: 'https://static.wixstatic.com/media/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg' },
-  { number: '03', title: 'Besondere Details', note: 'Zurückhaltend. Und ganz besonders.', shape: 'detail', image: 'https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg' },
+  { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
+  { number: '02', title: 'Modern kombiniert', note: 'Mix & Match mit Persönlichkeit.', shape: 'modern', image: 'https://static.wixstatic.com/media/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e56c4a808a3a417da09a72fde0a68552~mv2.jpg' },
+  { number: '03', title: 'Besondere Details', note: 'Zurückhaltend. Und ganz besonders.', shape: 'detail', image: 'https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg' },
 ]
 
 function App() {
@@ -98,7 +98,7 @@ function App() {
           </div>
           <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Anproben finden nur Dienstag bis Samstag nach vorheriger Terminvereinbarung statt. Montags ist das Atelier geschlossen.</small>
         </div>
-        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
+        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_1000%2Ch_1500%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
       </section>
 
       <section className="owner section-wrap" id="atelier">
