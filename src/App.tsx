@@ -83,7 +83,7 @@ function App() {
         <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
         <div className="experience-copy">
           <p className="eyebrow">DIE ANPROBE</p>
-          <h2 Zeit nur für<br /><em>dich.</em></h2>
+          <h2>Zeit nur für<br /><em>dich.</em></h2>
           <p>Entdecke die ausgewählten Designs bei einem persönlichen Termin und finde heraus, welche Kombination deinem Stil entspricht.</p>
           <a className="text-link" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe">Deinen Termin anfragen <ArrowRight size={16} /></a>
           <small>Beratung nach vorheriger Terminvereinbarung, Dienstag bis Samstag.</small>
