@@ -39,7 +39,7 @@ function App() {
           <h1>Ein Kleid.<br /><em>Dein Gefühl.</em></h1>
           <p className="hero-lede">Schlichte Brautmode in Ravensburg. Kombiniere Röcke, Tops und Pullover zu deinem eigenen Brautlook.</p>
           <div className="hero-actions">
-            <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe">Anprobe anfragen <ArrowRight size={16} /></a>
+            <a className="button button-dark" href="#anprobe">Anprobe anfragen <ArrowRight size={16} /></a>
             <a className="text-link" href="#kollektion">Kollektion entdecken <ArrowDown size={15} /></a>
           </div>
           <div className="hero-footnote"><span>Persönliche Beratung</span><span>Nach Terminvereinbarung</span></div>
@@ -88,7 +88,7 @@ function App() {
             <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe&body=Hallo%20Petra%2C%0A%0AMein%20Hochzeitstermin%3A%20%0AMeine%20Wunschtermine%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe"><Mail size={15} /> Per E-Mail anfragen</a>
             <a className="button button-outline" href="tel:+4975131844"><Phone size={15} /> Anrufen</a>
           </div>
-          <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Termine nach Vereinbarung, Dienstag bis Samstag.</small>
+          <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Anproben finden nur Dienstag bis Samstag nach vorheriger Terminvereinbarung statt. Montags ist das Atelier geschlossen.</small>
         </div>
         <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
       </section>
@@ -104,10 +104,10 @@ function App() {
         <p className="eyebrow">GUT ZU WISSEN</p>
         <div className="faq-heading"><h2>Ein paar <em>Antworten.</em></h2><p>Die wichtigsten Informationen für deinen ersten Schritt.</p></div>
         <div className="faq-list">
-          <details><summary>Welche Brautmoden-Labels gibt es?</summary><p>Auf der bisherigen Website werden Rembo Styling und Marylise vorgestellt.</p></details>
+          <details><summary>Welche Labels zeigen die bisherigen Kollektionen?</summary><p>Auf der bisherigen Website werden Rembo Styling und Marylise in den bisherigen Bildergalerien gezeigt. Das aktuelle Sortiment bitte direkt bei Petra erfragen.</p></details>
           <details><summary>Wie kann ich einen Anprobetermin anfragen?</summary><p>Schreibe eine E-Mail an petra@brautatelier-petra-m.de oder rufe unter +49 751 31844 an.</p></details>
-          <details><summary>Wann sind Anprobetermine möglich?</summary><p>Termine werden von Dienstag bis Samstag nach vorheriger Vereinbarung angeboten. Montags ist das Atelier geschlossen.</p></details>
-          <details><summary>Wo befindet sich das Atelier?</summary><p>Du findest das Petra M. Brautatelier in der Seestraße 2, 88214 Ravensburg. Die Beratung erfolgt nach vorheriger Terminvereinbarung.</p></details>
+          <details><summary>Wann sind Anprobetermine möglich?</summary><p>Anproben finden nur von Dienstag bis Samstag nach vorheriger Terminvereinbarung statt. Montags ist das Atelier geschlossen.</p></details>
+          <details><summary>Wo befindet sich das Atelier?</summary><p>Du findest das Petra M. Brautatelier in der Seestraße 2, 88214 Ravensburg.</p></details>
         </div>
       </section>
 
