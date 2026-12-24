@@ -85,7 +85,7 @@ function App() {
           <h2>Zeit nur für<br /><em>dich.</em></h2>
           <p>Die Anprobe findet nach vorheriger Terminvereinbarung statt. Schreibe Petra am besten direkt, wann du heiratest und welche Tage oder Uhrzeiten für dich passen.</p>
           <div className="appointment-actions">
-            <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe&body=Hallo%20Petra%2C%0A%0AMein%20Hochzeitstermin%3A%20%0AMeine%20Wunschter mine%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe"><Mail size={15} /> Per E-Mail anfragen</a>
+            <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe&body=Hallo%20Petra%2C%0A%0AMein%20Hochzeitstermin%3A%20%0AMeine%20Wunschtermine%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe"><Mail size={15} /> Per E-Mail anfragen</a>
             <a className="button button-outline" href="tel:+4975131844"><Phone size={15} /> Anrufen</a>
           </div>
           <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Termine nach Vereinbarung, Dienstag bis Samstag.</small>
