@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays, Mail, Phone } from 'lucide-react'
 
 const collections = [
@@ -11,6 +11,14 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
 
+  useEffect(() => {
+    if (window.location.hash !== '#anprobe') return
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById('anprobe')?.scrollIntoView({ block: 'start' })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
@@ -22,7 +30,7 @@ function App() {
         <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} onKeyDown={(event) => { if (event.key === 'Escape') closeMenu() }} aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
-        <nav id="primary-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Hauptnavigation">
+        <nav id="primary-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Hauptnavigation" onKeyDown={(event) => { if (event.key === 'Escape') closeMenu() }}>
           <a href="#kollektion" onClick={closeMenu}>Kollektion</a>
           <a href="#anprobe" onClick={closeMenu}>Die Anprobe</a>
           <a href="#atelier" onClick={closeMenu}>Das Atelier</a>
@@ -45,7 +53,7 @@ function App() {
           <div className="hero-footnote"><span>Persönliche Beratung</span><span>Nach Terminvereinbarung</span></div>
         </div>
         <div className="hero-art hero-photo">
-          <img src="https://static.wixstatic.com/media/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg/v1/fit/w_1080%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg" alt="Brautmode aus der Bildwelt des Petra M. Brautatelier" fetchPriority="high" decoding="async" />
+          <img src="https://static.wixstatic.com/media/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg/v1/fit/w_1080%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg" alt="" aria-hidden="true" fetchPriority="high" decoding="async" />
           <div className="art-caption">THE ART OF<br />FEELING YOURSELF</div>
           <span className="art-index">PETRA M. BRAUTATELIER</span>
         </div>
@@ -65,7 +73,7 @@ function App() {
         <div className="collection-grid">
           {collections.map((item) => (
             <article className="collection-card" key={item.number}>
-              <div className={`collection-art ${item.shape}`}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span>{item.number}</span></div>
+              <div className={`collection-art ${item.shape}`}><img src={item.image} alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>{item.number}</span></div>
               <div className="card-meta"><div><h3>{item.title}</h3><p>{item.note}</p></div></div>
             </article>
           ))}
@@ -90,13 +98,13 @@ function App() {
           </div>
           <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Anproben finden nur Dienstag bis Samstag nach vorheriger Terminvereinbarung statt. Montags ist das Atelier geschlossen.</small>
         </div>
-        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
+        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
       </section>
 
       <section className="owner section-wrap" id="atelier">
         <p className="eyebrow">PERSÖNLICH. MIT LIEBE AUSGESUCHT.</p>
         <h2>Petra <em>Meßmer.</em></h2>
-        <p>Hinter dem Petra M. Brautatelier steht Petra Meßmer. Im Mittelpunkt steht die Idee, schlichte Einzelteile wie Röcke, Tops und Pullover zu einem persönlichen Brautlook zu kombinieren.</p>
+        <p>Ich bin Petra Meßmer. Im Mittelpunkt meines Ateliers steht die Idee, schlichte Einzelteile wie Röcke, Tops und Pullover zu einem persönlichen Brautlook zu kombinieren.</p>
         <a className="button button-outline" href="#kontakt">Kontakt zum Atelier <ArrowRight size={16} /></a>
       </section>
 
