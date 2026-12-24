@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays } from 'lucide-react'
+import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays, Mail, Phone } from 'lucide-react'
 
 const collections = [
   { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
@@ -28,7 +28,7 @@ function App() {
           <a href="#atelier" onClick={closeMenu}>Das Atelier</a>
           <a href="#faq" onClick={closeMenu}>FAQ</a>
           <a href="#kontakt" onClick={closeMenu}>Kontakt</a>
-          <a className="nav-cta" href="mailto:petra@brautatelier-petra-m.de">Termin anfragen <ArrowRight size={15} /></a>
+          <a className="nav-cta" href="#anprobe" onClick={closeMenu}>Termin anfragen <ArrowRight size={15} /></a>
         </nav>
       </header>
 
@@ -37,12 +37,12 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow"><span /> RAVENSBURG · BRAUTMODE MIT GEFÜHL</p>
           <h1>Ein Kleid.<br /><em>Dein Gefühl.</em></h1>
-          <p className="hero-lede">Finde nicht einfach ein Brautkleid. Finde deinen Look – leicht, persönlich und ganz bei dir.</p>
+          <p className="hero-lede">Schlichte Brautmode in Ravensburg. Kombiniere Röcke, Tops und Pullover zu deinem eigenen Brautlook.</p>
           <div className="hero-actions">
             <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe">Anprobe anfragen <ArrowRight size={16} /></a>
             <a className="text-link" href="#kollektion">Kollektion entdecken <ArrowDown size={15} /></a>
           </div>
-          <div className="hero-footnote"><span>01 / 04</span><span>Persönliche Beratung · nach Terminvereinbarung</span></div>
+          <div className="hero-footnote"><span>Persönliche Beratung</span><span>Nach Terminvereinbarung</span></div>
         </div>
         <div className="hero-art hero-photo">
           <img src="https://static.wixstatic.com/media/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg/v1/fit/w_1080%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_e41d7da1a8194c07999e329af6fd8fdc~mv2.jpg" alt="Brautmode aus der Bildwelt des Petra M. Brautatelier" fetchPriority="high" decoding="async" />
@@ -66,7 +66,7 @@ function App() {
           {collections.map((item) => (
             <article className="collection-card" key={item.number}>
               <div className={`collection-art ${item.shape}`}><img src={item.image} alt={item.title} loading="lazy" decoding="async" /><span>{item.number}</span></div>
-              <div className="card-meta"><div><h3>{item.title}</h3><p>{item.note}</p></div><ArrowUpRight /></div>
+              <div className="card-meta"><div><h3>{item.title}</h3><p>{item.note}</p></div></div>
             </article>
           ))}
         </div>
@@ -74,27 +74,30 @@ function App() {
       </section>
 
       <section className="labels-band">
-        <p className="eyebrow">AUSGEWÄHLTE LABELS</p>
-        <div><span>Rembo Styling</span><i>×</i><span>Marylise</span></div>
-        <p>Zwei Handschriften. Viele Möglichkeiten, deinen eigenen Stil zu finden.</p>
+        <p className="eyebrow">EINBLICKE IN DIE BISHERIGEN KOLLEKTIONEN</p>
+        <div><span>Rembo Styling</span><span>Marylise</span></div>
+        <p>Diese Labels werden in den bisherigen Bildergalerien des Ateliers gezeigt. Das aktuelle Sortiment bitte direkt bei Petra erfragen.</p>
       </section>
 
       <section className="experience section-wrap" id="anprobe">
-        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
         <div className="experience-copy">
           <p className="eyebrow">DIE ANPROBE</p>
           <h2>Zeit nur für<br /><em>dich.</em></h2>
-          <p>Entdecke die ausgewählten Designs bei einem persönlichen Termin und finde heraus, welche Kombination deinem Stil entspricht.</p>
-          <a className="text-link" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe">Deinen Termin anfragen <ArrowRight size={16} /></a>
-          <small>Beratung nach vorheriger Terminvereinbarung, Dienstag bis Samstag.</small>
+          <p>Die Anprobe findet nach vorheriger Terminvereinbarung statt. Schreibe Petra am besten direkt, wann du heiratest und welche Tage oder Uhrzeiten für dich passen.</p>
+          <div className="appointment-actions">
+            <a className="button button-dark" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe&body=Hallo%20Petra%2C%0A%0AMein%20Hochzeitstermin%3A%20%0AMeine%20Wunschter mine%3A%20%0A%0AViele%20Gr%C3%BC%C3%9Fe"><Mail size={15} /> Per E-Mail anfragen</a>
+            <a className="button button-outline" href="tel:+4975131844"><Phone size={15} /> Anrufen</a>
+          </div>
+          <small>Eine Anfrage ist noch keine bestätigte Terminvereinbarung. Petra meldet sich zur Abstimmung zurück. Termine nach Vereinbarung, Dienstag bis Samstag.</small>
         </div>
+        <div className="experience-art"><img src="https://static.wixstatic.com/media/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_90fe6ecc24d94b168fa1e601381069dd~mv2.jpg" alt="Einblick in die Brautmode-Auswahl" loading="lazy" decoding="async" /><span>IN DEINEM TEMPO.</span></div>
       </section>
 
       <section className="owner section-wrap" id="atelier">
         <p className="eyebrow">PERSÖNLICH. MIT LIEBE AUSGESUCHT.</p>
-        <h2>Dein Weg zum Kleid<br />beginnt mit <em>einem Gespräch.</em></h2>
-        <p>Petra M. Brautatelier steht für eine persönliche Auswahl und einen Blick für das Besondere. Erzähle, was du dir wünschst – und entdecke, was daraus entstehen kann.</p>
-        <a className="button button-outline" href="mailto:petra@brautatelier-petra-m.de">Lerne das Atelier kennen <ArrowRight size={16} /></a>
+        <h2>Petra <em>Meßmer.</em></h2>
+        <p>Hinter dem Petra M. Brautatelier steht Petra Meßmer. Im Mittelpunkt steht die Idee, schlichte Einzelteile wie Röcke, Tops und Pullover zu einem persönlichen Brautlook zu kombinieren.</p>
+        <a className="button button-outline" href="#kontakt">Kontakt zum Atelier <ArrowRight size={16} /></a>
       </section>
 
       <section className="faq section-wrap" id="faq">
@@ -108,7 +111,7 @@ function App() {
       </section>
 
       <section className="contact" id="kontakt">
-        <div><p className="eyebrow">DER ERSTE SCHRITT</p><h2>Bereit für<br /><em>deinen Moment?</em></h2><p>Wir freuen uns darauf, von dir zu hören.</p></div>
+        <div><p className="eyebrow">DER ERSTE SCHRITT</p><h2>Bereit für<br /><em>deinen Moment?</em></h2><p>Ich freue mich darauf, von dir zu hören.</p></div>
         <div className="contact-details">
           <a href="mailto:petra@brautatelier-petra-m.de">petra@brautatelier-petra-m.de <ArrowRight size={16} /></a>
           <a href="tel:+4975131844">+49 751 31844 <ArrowRight size={16} /></a>
@@ -129,7 +132,3 @@ function App() {
 }
 
 export default App
-
-function ArrowUpRight() {
-  return <ArrowRight className="card-arrow" size={18} />
-}
