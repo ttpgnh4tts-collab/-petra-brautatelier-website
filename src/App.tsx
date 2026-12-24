@@ -26,6 +26,7 @@ function App() {
           <a href="#kollektion" onClick={closeMenu}>Kollektion</a>
           <a href="#anprobe" onClick={closeMenu}>Die Anprobe</a>
           <a href="#atelier" onClick={closeMenu}>Das Atelier</a>
+          <a href="#faq" onClick={closeMenu}>FAQ</a>
           <a href="#kontakt" onClick={closeMenu}>Kontakt</a>
           <a className="nav-cta" href="mailto:petra@brautatelier-petra-m.de">Termin anfragen <ArrowRight size={15} /></a>
         </nav>
