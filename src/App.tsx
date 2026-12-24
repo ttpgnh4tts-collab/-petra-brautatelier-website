@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowRight, Menu, X, MapPin, Phone } from 'lucide-react'
+import { ArrowDown, ArrowRight, Menu, X, MapPin, CalendarDays } from 'lucide-react'
 
 const collections = [
   { number: '01', title: 'Leicht & fließend', note: 'Für dieses mühelose Gefühl.', shape: 'flow', image: 'https://static.wixstatic.com/media/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg/v1/fit/w_479%2Ch_720%2Cq_90%2Cenc_avif%2Cquality_auto/745c41_c964b79441d149368040ac5f507cdb5e~mv2.jpg' },
@@ -84,7 +84,7 @@ function App() {
         <div className="experience-copy">
           <p className="eyebrow">DIE ANPROBE</p>
           <h2 Zeit nur für<br /><em>dich.</em></h2>
-          <p>Die Suche nach deinem Kleid darf sich besonders anfühlen. Im persönlichen Termin steht deine Vorstellung im Mittelpunkt – in ruhiger Atmosphäre und ohne Eile.</p>
+          <p>Entdecke die ausgewählten Designs bei einem persönlichen Termin und finde heraus, welche Kombination deinem Stil entspricht.</p>
           <a className="text-link" href="mailto:petra@brautatelier-petra-m.de?subject=Anfrage%20zur%20Anprobe">Deinen Termin anfragen <ArrowRight size={16} /></a>
           <small>Beratung nach vorheriger Terminvereinbarung, Dienstag bis Samstag.</small>
         </div>
@@ -113,7 +113,7 @@ function App() {
           <a href="mailto:petra@brautatelier-petra-m.de">petra@brautatelier-petra-m.de <ArrowRight size={16} /></a>
           <a href="tel:+4975131844">+49 751 31844 <ArrowRight size={16} /></a>
           <p><MapPin size={16} /> Seestraße 2, 88214 Ravensburg</p>
-          <p><Phone size={16} /> Termine nach Vereinbarung</p>
+          <p><CalendarDays size={16} /> Termine nach Vereinbarung</p>
         </div>
       </section>
 
