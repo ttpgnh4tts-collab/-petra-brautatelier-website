@@ -85,7 +85,7 @@ function App() {
         <h2 className="visually-hidden" id="labels-heading">Bisherige Kollektionen</h2>
         <p className="eyebrow">EINBLICKE IN DIE BISHERIGEN KOLLEKTIONEN</p>
         <div><span>Rembo Styling</span><span>Marylise</span></div>
-        <p>Diese Labels werden in den bisherigen Bildergalerien des Ateliers gezeigt. Bitte frage mich direkt nach dem aktuellen Sortiment.</p>
+        <p>Diese Labels werden in den bisherigen Bildergalerien meines Ateliers gezeigt. Bitte frage mich direkt nach dem aktuellen Sortiment.</p>
       </section>
 
       <section className="experience section-wrap" id="anprobe">
