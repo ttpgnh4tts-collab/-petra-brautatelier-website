@@ -96,6 +96,16 @@ function App() {
         <a className="button button-outline" href="mailto:petra@brautatelier-petra-m.de">Lerne das Atelier kennen <ArrowRight size={16} /></a>
       </section>
 
+      <section className="faq section-wrap" id="faq">
+        <p className="eyebrow">GUT ZU WISSEN</p>
+        <div className="faq-heading"><h2>Ein paar <em>Antworten.</em></h2><p>Die wichtigsten Informationen für deinen ersten Schritt.</p></div>
+        <div className="faq-list">
+          <details><summary>Welche Brautmoden-Labels gibt es?</summary><p>Auf der bisherigen Website werden Rembo Styling und Marylise vorgestellt.</p></details>
+          <details><summary>Wie kann ich einen Anprobetermin anfragen?</summary><p>Schreibe eine E-Mail an petra@brautatelier-petra-m.de oder rufe unter +49 751 31844 an.</p></details>
+          <details><summary>Wo befindet sich das Atelier?</summary><p>Du findest das Petra M. Brautatelier in der Seestraße 2, 88214 Ravensburg. Die Beratung erfolgt nach vorheriger Terminvereinbarung.</p></details>
+        </div>
+      </section>
+
       <section className="contact" id="kontakt">
         <div><p className="eyebrow">DER ERSTE SCHRITT</p><h2>Bereit für<br /><em>deinen Moment?</em></h2><p>Wir freuen uns darauf, von dir zu hören.</p></div>
         <div className="contact-details">
