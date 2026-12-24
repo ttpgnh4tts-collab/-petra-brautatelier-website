@@ -20,3 +20,12 @@
 .experience-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(36,28,23,.42),transparent 40%)}
 .experience-art>span{z-index:1;color:#fff}
 @media(prefers-reduced-motion:reduce){.collection-art>img{transition:none}}
+
+
+/* Accessibility refinements */
+.skip-link{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:12px 16px;font-size:12px}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid #8a6845;outline-offset:4px}
+.nav a,.button,.text-link,.footer a{transition:opacity .2s ease}
+.nav a:hover,.button:hover,.text-link:hover,.footer a:hover{opacity:.72}
+@media(max-width:640px){.nav a:focus-visible,.menu-toggle:focus-visible{outline-offset:3px}}
