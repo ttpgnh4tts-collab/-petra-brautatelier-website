@@ -12,16 +12,17 @@ function App() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <main>
+    <>
+      <a className="skip-link" href="#main-content">Zum Inhalt springen</a>
       <div className="demo-banner">Konzeptentwurf · unabhängige Website-Demo · nicht die offizielle Website</div>
       <header className="site-header">
         <a className="wordmark" href="#start" aria-label="Petra M. Brautatelier – Startseite">
           <span>Petra M.</span><small>B R A U T A T E L I E R</small>
         </a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen}>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Menü schließen' : 'Menü öffnen'} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
-        <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Hauptnavigation">
+        <nav id="primary-navigation" className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Hauptnavigation">
           <a href="#kollektion" onClick={closeMenu}>Kollektion</a>
           <a href="#anprobe" onClick={closeMenu}>Die Anprobe</a>
           <a href="#atelier" onClick={closeMenu}>Das Atelier</a>
@@ -30,6 +31,7 @@ function App() {
         </nav>
       </header>
 
+      <main id="main-content">
       <section className="hero" id="start">
         <div className="hero-copy">
           <p className="eyebrow"><span /> RAVENSBURG · BRAUTMODE MIT GEFÜHL</p>
@@ -110,7 +112,8 @@ function App() {
         <div><a href="mailto:petra@brautatelier-petra-m.de">Kontakt</a><a href="https://www.brautatelier-petra-m.de/" target="_blank" rel="noreferrer">Bisherige Website</a></div>
         <small>© Konzeptentwurf · Demo von Ebram · Nicht offiziell</small>
       </footer>
-    </main>
+      </main>
+    </>
   )
 }
 
